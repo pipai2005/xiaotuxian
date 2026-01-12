@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .bd {
+        position: relative;
+        display: flex;
+        margin: 100px auto;
+        width: 500px;
+        height: 300px;
+        background-image: url(./uploads/banner1.png);
+        /* overflow: hidden; */
+
+        perspective: 1000px;
+    }
+
+    .bd .pic1,
+    .bd .pic2 {
+        width: 50%;
+        height: 100%;
+        /* border-radius: 10px; */
+    }
+
+    .bd .pic1 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background-color: skyblue;
+        transition: all 0.5s;
+    }
+
+    .bd .pic2 {
+        position: absolute;
+        right: 0;
+        top: 0;
+        background-color: lightcoral;
+        transition: all 0.5s;
+    }
+
+    .bd:hover .pic1 {
+        transform: translateX(-100%) translateZ(100px);
+    }
+
+    .bd:hover .pic2 {
+        transform: translateX(100%);
+    }
+
+    .test-rotate {
+        margin: 200px auto;
+        width: 100px;
+        height: 100px;
+        background-color: lightgreen;
+    }
+
+    .test-rotate {
+        transition: all 0.5s;
+    }
+
+    .test-rotate:hover {
+        transform: rotate(300deg) translateX(200%);
+    }
+
+    .test-scale {
+        position: relative;
+        margin: 100px auto;
+        width: 400px;
+        height: 300px;
+        background-color: lightcoral;
+    }
+
+    .test-scale .radius {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 500px;
+        height: 500px;
+        background-color: lightgreen;
+        border-radius: 50%;
+        opacity: 0;
+        /* 圆的缩放过渡 */
+        transform-origin: center;
+        transition: all 0.5s;
+    }
+
+    .test-scale:hover .radius {
+        transform: translate(-50%, -50%) scale(0.1);
+        opacity: 1;
+    }
+
+    /* 渐变 */
+    .test-gradient {
+        position: relative;
+        margin: 100px auto;
+        width: 400px;
+        height: 300px;
+        background-color: lightcoral;
+        color: #fff;
+        font-size: 24px;
+        background-image: url(./uploads/banner1.png);
+        text-align: center;
+    }
+
+    .test-gradient .mask {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        opacity: 0;
+        transition: all 2s;
+    }
+
+    .test-gradient:hover .mask {
+        background-image: linear-gradient(
+            transparent,
+            rgba(0, 0, 0, 0.6)
+        );
+        opacity: 1;
+    }
+
+    .test-gradient p {
+        z-index: 2;
+        position: absolute;
+        bottom: 20px;
+    }
+</style>
+
+<body>
+    <!-- 平移 -->
+    <div class="bd">
+        <div class="pic1"></div>
+        <div class="pic2"></div>
+    </div>
+    <!-- 旋转 -->
+    <div class="test-rotate"></div>
+    <!-- 缩放 -->
+    <div class="test-scale">
+        <div class="radius">
+        </div>
+    </div>
+    <!-- 渐变效果 -->
+    <div class="test-gradient">
+        <p>hhhhhhhhh</p>
+        <div class="mask"></div>
+    </div>
+</body>
+
+</html>

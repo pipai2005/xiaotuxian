@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/base.css">
+
+    <style>
+        .box {
+            width: 600px;
+            margin: 100px auto;
+            transform-style: preserve-3d;
+        }
+
+        .box ul {
+            display: flex;
+        }
+
+        .box li {
+            width: 200px;
+            height: 100px;
+
+            transition: all 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        .box li a {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 200px;
+            height: 100px;
+            background-color: pink;
+
+            perspective: 800px;
+            transition: all 0.5s;
+        }
+
+        .box li .front {
+            transform: translateZ(50px);
+            background-color: lightblue;
+        }
+
+        .box li .up {
+            transform: translateY(-50px) rotateX(90deg);
+            background-color: lightgreen;
+        }
+
+        .box li:hover {
+            transform: rotateX(-90deg);
+        }
+
+
+        /* 尝试画一个时钟 */
+        .clock {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #f3f5f7;
+            position: relative;
+            margin: 100px auto;
+            border: 5px solid #000;
+        }
+
+        .clock .second {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100px;
+            background-color: #000;
+
+            transform-origin: bottom center;
+            transform: translateX(-50%);
+            transition: all 5s;
+
+            animation: change-second 60s infinite steps(60);
+        }
+
+        @keyframes change-second {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <ul>
+            <li>
+                <a href="#" class="front"></a>
+                <a href="#" class="up"></a>
+            </li>
+            <!-- <li>
+                <a href="#" class="front"></a>
+                <a href="#" class="up"></a>
+            </li>
+            <li>
+                <a href="#" class="front"></a>
+                <a href="#" class="up"></a>
+            </li> -->
+        </ul>
+    </div>
+
+    <div class="clock">
+        <div class="second"></div>
+    </div>
+</body>
+
+</html>
